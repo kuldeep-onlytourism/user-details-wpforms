@@ -1,0 +1,160 @@
+/**
+ * IMME User Details Styles
+ *
+ * @package IMME_User_Details
+ */
+
+.imme-user-details-wrapper {
+    padding: 10px 15px 20px 20px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(180deg, #9c8b515e 34.21%, #2b903014 100%) !important;
+    box-shadow: 1px 1px 6px 0 rgba(0, 0, 0, .08), 12px 12px 88px 0 rgba(0, 0, 0, .08) !important;
+    margin-bottom: 10px !important;
+    max-width: 460px;
+}
+
+
+.imme-details-title {
+	    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 35px;
+    color: #333;
+    border-bottom: 2px solid #007cba;
+    padding-bottom: 5px;
+}
+
+.imme-details-content {
+	background: #dbd5bf;
+    padding: 16px;
+    border: 1px solid #dad4bf;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.imme-detail-item {
+	display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid #ffffff63;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px !important;
+}
+
+.imme-detail-item:last-child {
+	border-bottom: none;
+}
+
+.imme-detail-label {
+	font-weight: 500;
+	color: #000;
+	min-width: 120px;
+	flex-shrink: 0;
+}
+
+.imme-detail-value {
+	color: #333;
+	word-break: break-word;
+	flex: 1;
+	min-width: 120px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+	.imme-details-content {
+		padding: 15px;
+	}
+
+	.imme-detail-item {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 5px;
+	}
+
+	.imme-detail-label {
+		/*min-width: 100%;*/
+		font-size: 13px !important;
+	}
+
+	.imme-detail-value {
+		/*min-width: 100%;*/
+		font-size: 13px !important;
+	}
+
+	.imme-details-title {
+		font-size: 1.2em;
+		margin-bottom: 15px;
+	}
+}
+@media (max-width: 600px) {
+#wpforms-115-field_192 .imme-detail-item {
+
+    margin-bottom: 5px !important;
+}
+}
+
+@media (max-width: 480px) {
+	.imme-details-content {
+		padding: 10px;
+	}
+
+	.imme-detail-item {
+		padding: 8px 0;
+	}
+
+	.imme-details-title {
+		font-size: 1em;
+	}
+}
+
+/* Animation for updates */
+.imme-detail-item {
+	transition: background-color 0.3s ease;
+}
+
+.imme-detail-item.imme-updated {
+	background-color: #fff9e6;
+}
+
+/* Empty state */
+.imme-details-content:empty::after {
+	content: 'No details to display yet';
+	display: block;
+	color: #999;
+	font-style: italic;
+	padding: 20px;
+	text-align: center;
+}
+/*css for details display*/
+
+#wpforms-115-field_56-container .wpforms-field-layout-columns > .wpforms-layout-column.wpforms-layout-column-50:first-child
+ {
+    padding: 10px 15px 20px 20px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(180deg, #9c8b515e 34.21%, #2b903014 100%) !important;
+    box-shadow: 1px 1px 6px 0 rgba(0, 0, 0, .08), 12px 12px 88px 0 rgba(0, 0, 0, .08) !important;
+    margin-bottom: 10px !important;
+    max-width: 500px;
+}
+
+#wpforms-115-field_192 .imme-user-details-wrapper
+
+ {
+    padding: 0 !important;
+    border-radius: 0px !important;
+    background: none !important;
+    box-shadow: none !important;
+    margin-bottom: 0px !important;
+    max-width: 100%;
+}
+
+#wpforms-115-field_192 .imme-detail-item {
+    margin-bottom: 12px !important;
+}
+
+a.imme-edit-link.edit-step-1
+ {
+    color: #0040d7;
+    font-weight: 500;
+}

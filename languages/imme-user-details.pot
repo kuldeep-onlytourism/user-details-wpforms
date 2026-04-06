@@ -1,0 +1,89 @@
+# IMME User Details Translations
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Visa Types"
+msgstr "Visa Types"
+
+msgid "Nationality"
+msgstr "Nationality"
+
+msgid "Nationality:"
+msgstr "Nationality:"
+
+msgid "Visa Type:"
+msgstr "Visa Type:"
+
+msgid "IMME User Details"
+msgstr "IMME User Details"
+
+msgid "User Details"
+msgstr "User Details"
+
+msgid "You do not have sufficient permissions to access this page."
+msgstr "You do not have sufficient permissions to access this page."
+
+msgid "Select WPForm"
+msgstr "Select WPForm"
+
+msgid "Select a form..."
+msgstr "Select a form..."
+
+msgid "Choose the WPForm to display user details from."
+msgstr "Choose the WPForm to display user details from."
+
+msgid "Details Section Title"
+msgstr "Details Section Title"
+
+msgid "Title displayed above the details section."
+msgstr "Title displayed above the details section."
+
+msgid "Select Fields to Display"
+msgstr "Select Fields to Display"
+
+msgid "Choose which form fields should appear in the details section. Note: URL parameters (Nationality and Visa Types) are always shown."
+msgstr "Choose which form fields should appear in the details section. Note: URL parameters (Nationality and Visa Types) are always shown."
+
+msgid "Select field..."
+msgstr "Select field..."
+
+msgid "Nationality (URL)"
+msgstr "Nationality (URL)"
+
+msgid "Visa Type (URL)"
+msgstr "Visa Type (URL)"
+
+msgid "Remove field"
+msgstr "Remove field"
+
+msgid "Remove"
+msgstr "Remove"
+
+msgid "+ Add Field"
+msgstr "+ Add Field"
+
+msgid "Save Settings"
+msgstr "Save Settings"
+
+msgid "Shortcode Usage"
+msgstr "Shortcode Usage"
+
+msgid "Add this shortcode to your page where you want to display user details:"
+msgstr "Add this shortcode to your page where you want to display user details:"
+
+msgid "Please configure the plugin in settings."
+msgstr "Please configure the plugin in settings."
+
+msgid "Security check failed"
+msgstr "Security check failed"
+
+msgid "Invalid form ID"
+msgstr "Invalid form ID"
+
+msgid "IMME User Details Settings"
+msgstr "IMME User Details Settings"
