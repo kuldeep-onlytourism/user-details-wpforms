@@ -1,162 +1,163 @@
-# IMME User Details Plugin
+﻿# IMME User Details (WPForms)
 
-A secure, lightweight WordPress plugin that displays user form details from WPForms with real-time updates.
+Code-level analysis and usage guide for the `imme-user-details` WordPress plugin.
 
-## Features
+## Overview
 
-- **Real-time Updates**: Automatically reflects changes as users fill or modify form fields
-- **URL Parameters**: Extracts Nationality and Visa Type from URL query parameters
-- **Configurable Fields**: Choose which form fields to display from the admin panel
-- **Secure & Sanitized**: All input is properly sanitized and escaped
-- **Memory Efficient**: Uses WordPress caching for optimal performance
-- **Translation Ready**: Full i18n support with .pot file included
-- **Responsive Design**: Mobile-friendly interface
+This plugin renders a live "Details" summary for a selected WPForms form. It supports:
 
-## Installation
+- Fixed summary items: `Nationality` (field `5`), `Visa Type` (field `185`), `Total` (field `107`)
+- Admin-selected additional fields from the same form
+- Real-time frontend updates as users type/select/change values
+- Translation-ready strings via the `imme-user-details` text domain
 
-1. Upload the plugin folder to `/wp-content/plugins/`
-2. Activate the plugin from the WordPress admin panel
-3. Go to Settings > User Details to configure
+Current plugin version in code: `1.2.3`.
 
-## Configuration
+## Architecture
 
-### Settings Page
+### Core bootstrap
 
-1. **Select WPForm**: Choose which form ID to use
-2. **Details Section Title**: Set the title for the details section
-3. **Select Fields to Display**: Add fields you want to display (optional)
+- `imme-user-details.php`
+  - Defines constants and plugin metadata
+  - Loads includes/admin files
+  - Registers activation defaults
+  - Enqueues frontend/admin assets
+  - Loads translations
 
-### URL Parameters
+### Frontend rendering
 
-The plugin automatically extracts these URL parameters:
-- `wpf{FORM_ID}_5` - Nationality
-- `wpf{FORM_ID}_185` - Visa Type
+- `includes/shortcode.php`
+  - Registers:
+    - `[imme_user_details]`
+    - `[imme_user_details_nationality_visa]`
+  - Reads plugin settings and URL params
+  - Outputs summary markup with `data-*` attributes for JS syncing
+  - Resolves selected field labels for display
 
-Example URL:
-```
-https://example.com/application/?wpf115_5=Nepal&wpf115_185=30-Days+For+GCC+Residents
-```
+### Admin configuration
 
-## Usage
+- `admin/settings-page.php`
+  - Adds `Settings > User Details`
+  - Lists WPForms forms
+  - Loads selectable fields by AJAX (`imme_get_form_fields`)
+  - Saves selected form, title, and field list
 
-### Basic Shortcode
+- `admin/settings-handler.php`
+  - Clears WPForms list cache when forms are saved/deleted
 
-Add this shortcode to any page where you want to display user details:
+### WPForms data access
 
-```
-[imme_user_details]
-```
+- `includes/form-data.php`
+  - Loads form schema from:
+    - `wpforms_form_data` post meta
+    - `_wpforms_form_data` fallback
+    - post content decode fallback
 
-The shortcode will display:
-- Nationality and Visa Type from URL (if present)
-- All form fields that users fill in the WPForm
-- Real-time updates as users modify the form
+### AJAX endpoints
 
-## How It Works
+- `includes/ajax-handler.php`
+  - `wp_ajax_imme_get_form_fields` (admin, capability + nonce protected)
+  - `wp_ajax_imme_get_form_data` and `wp_ajax_nopriv_imme_get_form_data`
+    - Available but not used by current frontend JS flow
 
-1. **Initialization**: The plugin reads the form ID from settings
-2. **URL Parameters**: Extracts Nationality and Visa Type from URL query strings
-3. **Form Monitoring**: JavaScript listens for all form field changes (input, select, radio, checkbox)
-4. **Real-time Display**: Updates the details section instantly when users modify values
-5. **Removal Tracking**: When users remove values, the details are updated accordingly
+### Frontend behavior and styles
 
-## Security
+- `assets/js/details-display.js`
+  - Finds active WPForms form on page
+  - Extracts values from text/select/radio/checkbox/textarea/payment-total
+  - Refreshes summary on:
+    - `change`, `input`
+    - `wpformsFieldUpdate`, `wpformsPageChange`
+    - mutation observer for payment total updates
 
-- ✅ Nonce verification for AJAX requests
-- ✅ Input sanitization with `sanitize_text_field()`
-- ✅ Output escaping with `esc_html()` and `esc_attr()`
-- ✅ User capability checks in admin panel
-- ✅ No direct database queries exposed to frontend
+- `assets/css/details-display.css`
+  - Summary card styles + responsive rules
+  - Includes some form-specific selectors targeting WPForms ID `115`
 
-## Performance Optimization
+## Data Flow
 
-- **Caching**: Form list cached for 1 hour
-- **Form Labels**: Field labels cached per form
-- **Efficient Queries**: Single database query for form retrieval
-- **Lazy Loading**: Form fields loaded on page display
-- **No External Dependencies**: Uses WordPress core jQuery only
+1. Admin selects form + fields in plugin settings.
+2. Shortcode renders summary container with configured field IDs.
+3. Initial values come from URL query params and current form state.
+4. JS listens to WPForms interactions and refreshes summary in place.
 
-## Internationalization
+## Shortcodes
 
-The plugin is fully translation-ready using `imme-user-details` text domain.
+### Full summary (configured fields + fixed fields)
 
-Translation files:
-- `languages/imme-user-details.pot` - Translation template file
-
-To create translations:
-1. Copy `imme-user-details.pot` to `imme-user-details-{LANG_CODE}.po`
-2. Use a translation tool like Poedit to translate
-3. Save as `.mo` file in the same directory
-
-Example for Spanish:
-- `imme-user-details-es_ES.po`
-- `imme-user-details-es_ES.mo`
-
-## File Structure
-
-```
-imme-user-details/
-├── imme-user-details.php          # Main plugin file
-├── admin/
-│   ├── settings-page.php          # Admin settings page
-│   └── settings-handler.php       # Settings cache management
-├── includes/
-│   ├── shortcode.php              # Shortcode registration
-│   └── ajax-handler.php           # AJAX handlers
-├── assets/
-│   ├── css/
-│   │   └── details-display.css    # Frontend styles
-│   └── js/
-│       └── details-display.js     # Frontend script
-├── languages/
-│   └── imme-user-details.pot      # Translation template
-└── README.md                       # This file
+```text
+[imme_user_details nationality="yes" visatype="yes" total="no"]
 ```
 
-## Hooks & Filters
+### Fixed summary only (nationality/visa/total)
 
-Currently, the plugin uses standard WordPress hooks:
-- `wp_enqueue_scripts` - Load frontend assets
-- `admin_menu` - Register admin page
-- `admin_init` - Register settings
-- `init` - Load text domain
-- `wp_ajax_imme_get_form_fields` - AJAX handler (authenticated)
-- `wp_ajax_nopriv_imme_get_form_fields` - AJAX handler (non-authenticated)
+```text
+[imme_user_details_nationality_visa nationality="yes" visatype="yes" total="no"]
+```
 
-## Troubleshooting
+Accepted boolean-like attribute values: `1`, `true`, `yes`, `y`, `on`.
 
-### Details Not Updating
-1. Check that form ID is correctly set in settings
-2. Verify the WPForm is on the same page as the shortcode
-3. Check browser console for JavaScript errors
-4. Ensure jQuery is loaded
+## URL Query Parameters
 
-### URL Parameters Not Showing
-1. Verify URL format matches: `?wpf{FORM_ID}_5=value&wpf{FORM_ID}_185=value`
-2. Check that form ID in URL matches the settings
+For selected form `{FORM_ID}`:
 
-### Performance Issues
-1. Clear WordPress cache
-2. Check that caching is enabled
-3. Monitor database queries with Debug Bar
+- `wpf{FORM_ID}_5` -> Nationality
+- `wpf{FORM_ID}_185` -> Visa Type
+- `wpf{FORM_ID}_107` -> Total
+
+Example:
+
+```text
+https://example.com/apply/?wpf115_5=Nepal&wpf115_185=Tourist&wpf115_107=AED%20199
+```
+
+## Security Review
+
+Implemented:
+
+- Capability checks (`manage_options`) for admin endpoints/pages
+- Nonce validation for AJAX actions
+- Input sanitization (`sanitize_text_field`, `absint`, `wp_unslash`)
+- Escaped output (`esc_html`, `esc_attr`)
+
+Note:
+
+- Several debug `error_log()` calls are present in AJAX handlers.
+
+## Performance Notes
+
+Caching used (1 hour object cache):
+
+- WPForms list cache: `imme_wpforms_list`
+- Per-form fields cache: `imme_form_{id}_fields`
+- Per-form labels cache: `imme_form_{id}_all_labels`
+
+## Known Technical Caveats
+
+- Settings are registered under option name `imme_user_details`, but runtime reads `imme_user_details_settings`. Saving currently works because sanitize callback manually updates `imme_user_details_settings`.
+- Frontend AJAX action `imme_get_form_data` exists but frontend JS currently reads values directly from DOM instead of calling it.
+- CSS contains form-specific selectors for form `115`, which may not be portable across sites/forms.
 
 ## Requirements
 
 - WordPress 5.0+
-- WPForms plugin (any version)
-- PHP 7.2+
+- WPForms active
+- PHP 7.2+ (recommended 8.x)
 
-## Support
+## File Map
 
-For issues and support, please contact the development team.
-
-## Changelog
-
-### Version 1.0.0
-- Initial release
-- Real-time form field display
-- URL parameter extraction
-- Admin settings panel
-- Translation support
-- Responsive design
-- Security implementations
+```text
+imme-user-details/
+  imme-user-details.php
+  admin/
+    settings-page.php
+    settings-handler.php
+  includes/
+    form-data.php
+    shortcode.php
+    ajax-handler.php
+  assets/
+    js/details-display.js
+    css/details-display.css
+  languages/imme-user-details.pot
+```
